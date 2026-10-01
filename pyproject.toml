@@ -1,0 +1,31 @@
+[project]
+name = "fjord"
+version = "0.1.0"
+description = "Split ResNet-18 inference with a transmission-only activation quantization codec"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "numpy>=2.2",
+    "pillow>=11",
+    "torch==2.14.1",
+    "torchvision==0.29.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=9"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# PyPI's linux/aarch64 torch wheel is the CUDA build; always pull CPU wheels.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
