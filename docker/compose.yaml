@@ -1,0 +1,36 @@
+name: fjord
+
+x-node: &node
+  image: fjord:dev
+  cap_add: [NET_ADMIN]
+  sysctls:
+    # Don't fall back to slow start between request/response frames.
+    net.ipv4.tcp_slow_start_after_idle: "0"
+  environment:
+    RATE: ${RATE:-10mbit}
+    DELAY: ${DELAY:-5ms}
+    LIMIT: ${LIMIT:-1000}
+  volumes:
+    - ../artifacts:/app/artifacts:ro
+    - ../data:/app/data:ro
+    - ../results:/app/results
+  networks: [fjordnet]
+
+services:
+  hub:
+    <<: *node
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: ["python", "-m", "fjord.hub", "--split", "${SPLIT:-layer2}"]
+
+  edge:
+    <<: *node
+    pull_policy: never  # reuses the image built for hub
+    # Idle until `make demo` / `make link-check` execs into it.
+    command: ["sleep", "infinity"]
+    depends_on: [hub]
+
+networks:
+  fjordnet:
+    driver: bridge
