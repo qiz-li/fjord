@@ -33,7 +33,7 @@ def connect(host: str, port: int, timeout_s: float = 60.0) -> socket.socket:
             time.sleep(0.5)
 
 
-def run(args) -> list[dict]:
+def run(args, out: Path) -> list[dict]:
     torch.set_num_threads(args.threads)
     prefix = load_part(args.split, "prefix")
     clips = load_calib()[args.split][args.calib]
@@ -43,7 +43,9 @@ def run(args) -> list[dict]:
 
     records = []
     rid = 0
-    with connect(args.host, args.port) as sock:
+    out.parent.mkdir(exist_ok=True)
+    # Append each record as it completes so a run can be followed live (fjord.ui tails this file).
+    with connect(args.host, args.port) as sock, out.open("w") as log:
         for i, (sample, x) in enumerate(zip(items, images)):
             for fmt in args.formats:
                 t0 = time.perf_counter_ns()
@@ -66,25 +68,41 @@ def run(args) -> list[dict]:
                     t_transfer_ns=(t3 - t2) - srv_dec - srv_suf,
                     pred_top1=top5[0], label=sample.label, warmup=i < args.warmup, **link,
                 ))
+                log.write(json.dumps(records[-1]) + "\n")
+                log.flush()
                 rid += 1
     return records
 
 
+def stats(records: list[dict], formats: list[str]) -> list[dict]:
+    """Per-format medians (ms) after warm-up; formats with no records yet are skipped."""
+    rows = []
+    for fmt in formats:
+        rs = [r for r in records if r["fmt"] == fmt and not r["warmup"]]
+        if not rs:
+            continue
+        ms = lambda k, q=50: float(np.percentile([r[k] for r in rs], q)) / 1e6
+        rows.append(dict(
+            fmt=fmt, n=len(rs), payload_kib=rs[0]["payload_bytes"] / 1024,
+            prefix_ms=ms("t_prefix_ns"), encode_ms=ms("t_encode_ns"),
+            transfer_ms=ms("t_transfer_ns"), transfer_p95_ms=ms("t_transfer_ns", 95),
+            decode_ms=ms("srv_t_decode_ns"), suffix_ms=ms("srv_t_suffix_ns"),
+            e2e_ms=ms("t_e2e_ns"), e2e_p95_ms=ms("t_e2e_ns", 95),
+            top1=float(np.mean([r["pred_top1"] == r["label"] for r in rs])),
+        ))
+    return rows
+
+
 def summarize(records: list[dict], formats: list[str]) -> None:
-    ms = lambda v, q: np.percentile(v, q) / 1e6
+    rows = stats(records, formats)
     print("\n| fmt | payload KiB | prefix ms | encode ms | transfer p50 | transfer p95 "
           "| decode ms | suffix ms | E2E p50 | E2E p95 | top-1 |")
     print("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
-    for fmt in formats:
-        rs = [r for r in records if r["fmt"] == fmt and not r["warmup"]]
-        col = lambda k: np.array([r[k] for r in rs])
-        acc = np.mean([r["pred_top1"] == r["label"] for r in rs])
-        print(f"| {fmt} | {rs[0]['payload_bytes'] / 1024:.1f} | {ms(col('t_prefix_ns'), 50):.2f} | "
-              f"{ms(col('t_encode_ns'), 50):.2f} | {ms(col('t_transfer_ns'), 50):.2f} | "
-              f"{ms(col('t_transfer_ns'), 95):.2f} | {ms(col('srv_t_decode_ns'), 50):.2f} | "
-              f"{ms(col('srv_t_suffix_ns'), 50):.2f} | {ms(col('t_e2e_ns'), 50):.2f} | "
-              f"{ms(col('t_e2e_ns'), 95):.2f} | {100 * acc:.1f}% |")
-    print(f"(n={len(rs)} per format after warm-up; times are medians unless marked)")
+    for r in rows:
+        print(f"| {r['fmt']} | {r['payload_kib']:.1f} | {r['prefix_ms']:.2f} | {r['encode_ms']:.2f} | "
+              f"{r['transfer_ms']:.2f} | {r['transfer_p95_ms']:.2f} | {r['decode_ms']:.2f} | "
+              f"{r['suffix_ms']:.2f} | {r['e2e_ms']:.2f} | {r['e2e_p95_ms']:.2f} | {100 * r['top1']:.1f}% |")
+    print(f"(n={rows[-1]['n'] if rows else 0} per format after warm-up; times are medians unless marked)")
 
 
 def main() -> None:
@@ -100,10 +118,8 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=None)
     args = ap.parse_args()
 
-    records = run(args)
     out = args.out or RESULTS / f"edge-{time.strftime('%Y%m%d-%H%M%S')}.jsonl"
-    out.parent.mkdir(exist_ok=True)
-    out.write_text("".join(json.dumps(r) + "\n" for r in records))
+    records = run(args, out)
     rate = os.environ.get("RATE", "unshaped")
     print(f"\nlink: rate={rate} delay={os.environ.get('DELAY', '-')}  split={args.split}  "
           f"calib={args.calib}  log={out}")
