@@ -4,11 +4,13 @@ LIMIT ?= 1000
 SPLIT ?= layer2
 N     ?= 200
 IMAGES ?=
+ARGS  ?=
+UI_FLAGS ?=
 
 COMPOSE := RATE=$(RATE) DELAY=$(DELAY) LIMIT=$(LIMIT) SPLIT=$(SPLIT) docker compose -f docker/compose.yaml
 NETEM_IMAGE := python:3.13-slim-trixie
 
-.PHONY: setup test data weights calib accuracy local-hub local-edge netem-check build up link-check demo down
+.PHONY: setup test data weights calib accuracy local-hub local-edge netem-check build up link-check demo demo-stop down ui
 
 setup:
 	uv sync
@@ -34,7 +36,7 @@ accuracy:
 local-hub:
 	uv run python -m fjord.hub --host 127.0.0.1 --split $(SPLIT)
 local-edge:
-	uv run python -m fjord.edge --split $(SPLIT) --n $(N)
+	uv run python -m fjord.edge --split $(SPLIT) --n $(N) $(ARGS)
 
 netem-check:
 	docker run --rm --cap-add NET_ADMIN $(NETEM_IMAGE) sh -c \
@@ -55,7 +57,15 @@ link-check:
 	$(COMPOSE) exec edge iperf3 -c hub -t 5 | tail -4
 
 demo:
-	$(COMPOSE) exec edge python -m fjord.edge --host hub --split $(SPLIT) --n $(N)
+	$(COMPOSE) exec -T edge python -m fjord.edge --host hub --split $(SPLIT) --n $(N) $(ARGS)
+
+# Kill an in-flight demo; stopping `docker compose exec` alone leaves it running in the container.
+demo-stop:
+	-$(COMPOSE) exec -T edge pkill -f fjord.edge
 
 down:
 	$(COMPOSE) down
+
+# Browser console for starting and following runs (UI_FLAGS=--local for an unshaped host run).
+ui:
+	uv run python -m fjord.ui $(UI_FLAGS)
