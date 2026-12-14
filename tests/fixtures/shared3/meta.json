@@ -1,0 +1,334 @@
+{
+ "stem": "fifo__n08__pull-load__r0__c0",
+ "run_id": "fifo__n08__pull-load__r0__c0__k3",
+ "n": 8,
+ "policy": "pull-load",
+ "rep": 0,
+ "copy": 0,
+ "discipline": "fifo",
+ "buffer_pkts": 170,
+ "dynamics": false,
+ "attempt_k": 3,
+ "sport_base": 54272,
+ "sport_alt_base": 61440,
+ "t0_wall": 1796500000.0,
+ "devices": [
+  "fjord2",
+  "fjord3",
+  "fjord"
+ ],
+ "real_slots": {
+  "fjord2": 0,
+  "fjord3": 1
+ },
+ "exit_codes": {
+  "fjord2": 0,
+  "fjord3": 0,
+  "fjord": 0
+ },
+ "replay_offsets_applied": {
+  "first": 3.6,
+  "int4": 4.1
+ },
+ "tree_before": {
+  "qdiscs": [
+   {
+    "kind": "htb",
+    "handle": "1:",
+    "parent": "root",
+    "default": "0x20"
+   },
+   {
+    "kind": "netem",
+    "handle": "20:",
+    "parent": "1:10",
+    "delay_ms": 10.0,
+    "limit": 10000
+   },
+   {
+    "kind": "pfifo",
+    "handle": "30:",
+    "parent": "20:1",
+    "limit": 170
+   }
+  ],
+  "classes": [
+   {
+    "classid": "1:10",
+    "rate_bit": 5000000,
+    "ceil_bit": 5000000,
+    "burst": 1514,
+    "quantum": 1514
+   },
+   {
+    "classid": "1:20",
+    "rate_bit": 1000000000,
+    "ceil_bit": 1000000000
+   }
+  ],
+  "filters": [
+   {
+    "kind": "u32",
+    "flowid": "1:10",
+    "dst": "192.168.2.1/32",
+    "proto": 6,
+    "dport": 5555
+   },
+   {
+    "kind": "u32",
+    "flowid": "1:10",
+    "dst": "192.168.2.1/32",
+    "proto": 6,
+    "dport": 5557
+   }
+  ],
+  "stats": {
+   "cls": {
+    "bytes": 1000,
+    "packets": 10,
+    "drops": 0,
+    "overlimits": 0
+   },
+   "netem": {
+    "bytes": 1000,
+    "packets": 10,
+    "drops": 0,
+    "backlog_bytes": 0,
+    "backlog_pkts": 0
+   },
+   "leaf": {
+    "kind": "pfifo",
+    "bytes": 1000,
+    "packets": 10,
+    "drops": 0,
+    "backlog_bytes": 0,
+    "backlog_pkts": 0
+   }
+  }
+ },
+ "tree_after": {
+  "qdiscs": [
+   {
+    "kind": "htb",
+    "handle": "1:",
+    "parent": "root",
+    "default": "0x20"
+   },
+   {
+    "kind": "netem",
+    "handle": "20:",
+    "parent": "1:10",
+    "delay_ms": 10.0,
+    "limit": 10000
+   },
+   {
+    "kind": "pfifo",
+    "handle": "30:",
+    "parent": "20:1",
+    "limit": 170
+   }
+  ],
+  "classes": [
+   {
+    "classid": "1:10",
+    "rate_bit": 5000000,
+    "ceil_bit": 5000000,
+    "burst": 1514,
+    "quantum": 1514
+   },
+   {
+    "classid": "1:20",
+    "rate_bit": 1000000000,
+    "ceil_bit": 1000000000
+   }
+  ],
+  "filters": [
+   {
+    "kind": "u32",
+    "flowid": "1:10",
+    "dst": "192.168.2.1/32",
+    "proto": 6,
+    "dport": 5555
+   },
+   {
+    "kind": "u32",
+    "flowid": "1:10",
+    "dst": "192.168.2.1/32",
+    "proto": 6,
+    "dport": 5557
+   }
+  ],
+  "stats": {
+   "cls": {
+    "bytes": 2500000,
+    "packets": 1800,
+    "drops": 0,
+    "overlimits": 0
+   },
+   "netem": {
+    "bytes": 1000,
+    "packets": 10,
+    "drops": 0,
+    "backlog_bytes": 0,
+    "backlog_pkts": 0
+   },
+   "leaf": {
+    "kind": "pfifo",
+    "bytes": 1000,
+    "packets": 10,
+    "drops": 0,
+    "backlog_bytes": 0,
+    "backlog_pkts": 0
+   }
+  }
+ },
+ "router_counters_before": {
+  "192.168.2.3": {
+   "bytes": 0,
+   "packets": 0
+  },
+  "192.168.2.4": {
+   "bytes": 0,
+   "packets": 0
+  },
+  "192.168.2.12": {
+   "bytes": 0,
+   "packets": 0
+  }
+ },
+ "router_counters_after": {
+  "192.168.2.3": {
+   "bytes": 410000,
+   "packets": 300
+  },
+  "192.168.2.4": {
+   "bytes": 405000,
+   "packets": 297
+  },
+  "192.168.2.12": {
+   "bytes": 2400000,
+   "packets": 1700
+  }
+ },
+ "routes_before": {
+  "fjord2": "192.168.2.1 via 192.168.2.2 dev eth0 src 192.168.2.3 uid 1000",
+  "fjord3": "192.168.2.1 via 192.168.2.2 dev eth0 src 192.168.2.4 uid 1000"
+ },
+ "routes_after": {
+  "fjord2": "192.168.2.1 via 192.168.2.2 dev eth0 src 192.168.2.3 uid 1000",
+  "fjord3": "192.168.2.1 via 192.168.2.2 dev eth0 src 192.168.2.4 uid 1000"
+ },
+ "chrony_before": {
+  "fjord2": {
+   "tracking_csv": "C0A80202,192.168.2.2,9,1796499990.0,0.000000494,0.000000300,0.000001787,-12.0,0.01,0.05,0.0002,0.0001,1.0,Normal",
+   "sources_csv": "^,*,192.168.2.2,8,-2,377,1,-0.000023,-0.000024,0.000223"
+  },
+  "fjord3": {
+   "tracking_csv": "C0A80202,192.168.2.2,9,1796499990.0,0.000000494,0.000000300,0.000001787,-12.0,0.01,0.05,0.0002,0.0001,1.0,Normal",
+   "sources_csv": "^,*,192.168.2.2,8,-2,377,1,-0.000023,-0.000024,0.000223"
+  }
+ },
+ "chrony_after": {
+  "fjord2": {
+   "tracking_csv": "C0A80202,192.168.2.2,9,1796499990.0,0.000000494,0.000000300,0.000001787,-12.0,0.01,0.05,0.0002,0.0001,1.0,Normal",
+   "sources_csv": "^,*,192.168.2.2,8,-2,377,1,-0.000023,-0.000024,0.000223"
+  },
+  "fjord3": {
+   "tracking_csv": "C0A80202,192.168.2.2,9,1796499990.0,0.000000494,0.000000300,0.000001787,-12.0,0.01,0.05,0.0002,0.0001,1.0,Normal",
+   "sources_csv": "^,*,192.168.2.2,8,-2,377,1,-0.000023,-0.000024,0.000223"
+  }
+ },
+ "sysctls": {
+  "fjord": {
+   "net.ipv4.tcp_early_retrans": "3",
+   "net.ipv4.tcp_wmem": "4096 16384 4194304",
+   "net.ipv4.tcp_sack": "1",
+   "net.ipv4.tcp_timestamps": "1",
+   "net.ipv4.tcp_slow_start_after_idle": "0",
+   "net.ipv4.tcp_congestion_control": "cubic",
+   "net.ipv4.tcp_no_metrics_save": "1",
+   "net.ipv4.ip_local_reserved_ports": "51200-65535"
+  },
+  "fjord/replay": {
+   "net.ipv4.tcp_early_retrans": "3",
+   "net.ipv4.tcp_wmem": "4096 16384 4194304",
+   "net.ipv4.tcp_sack": "1",
+   "net.ipv4.tcp_timestamps": "1",
+   "net.ipv4.tcp_slow_start_after_idle": "0",
+   "net.ipv4.tcp_congestion_control": "cubic",
+   "net.ipv4.tcp_no_metrics_save": "1",
+   "net.ipv4.ip_local_reserved_ports": "51200-65535"
+  },
+  "fjord2": {
+   "net.ipv4.tcp_early_retrans": "3",
+   "net.ipv4.tcp_wmem": "4096 16384 4194304",
+   "net.ipv4.tcp_sack": "1",
+   "net.ipv4.tcp_timestamps": "1",
+   "net.ipv4.tcp_slow_start_after_idle": "0",
+   "net.ipv4.tcp_congestion_control": "cubic",
+   "net.ipv4.tcp_no_metrics_save": "1",
+   "net.ipv4.ip_local_reserved_ports": "51200-65535"
+  },
+  "fjord3": {
+   "net.ipv4.tcp_early_retrans": "3",
+   "net.ipv4.tcp_wmem": "4096 16384 4194304",
+   "net.ipv4.tcp_sack": "1",
+   "net.ipv4.tcp_timestamps": "1",
+   "net.ipv4.tcp_slow_start_after_idle": "0",
+   "net.ipv4.tcp_congestion_control": "cubic",
+   "net.ipv4.tcp_no_metrics_save": "1",
+   "net.ipv4.ip_local_reserved_ports": "51200-65535"
+  }
+ },
+ "offloads": {
+  "fjord:eth0": {
+   "gro": false,
+   "gso": false,
+   "tso": false
+  },
+  "fjord:ve-replay": {
+   "gro": false,
+   "gso": false,
+   "tso": false
+  }
+ },
+ "icmp_out_redirects": 0,
+ "node_before": {
+  "fjord": {
+   "pi_temp_c": 58.5,
+   "pi_clock_hz": 1200000000,
+   "throttled_flags": "0x0"
+  },
+  "fjord2": {
+   "pi_temp_c": 58.5,
+   "pi_clock_hz": 1200000000,
+   "throttled_flags": "0x0"
+  },
+  "fjord3": {
+   "pi_temp_c": 58.5,
+   "pi_clock_hz": 1200000000,
+   "throttled_flags": "0x0"
+  }
+ },
+ "node_after": {
+  "fjord": {
+   "pi_temp_c": 58.5,
+   "pi_clock_hz": 1200000000,
+   "throttled_flags": "0x0"
+  },
+  "fjord2": {
+   "pi_temp_c": 58.5,
+   "pi_clock_hz": 1200000000,
+   "throttled_flags": "0x0"
+  },
+  "fjord3": {
+   "pi_temp_c": 58.5,
+   "pi_clock_hz": 1200000000,
+   "throttled_flags": "0x0"
+  }
+ },
+ "hub_starts_seen": [],
+ "wall_start": 1796499975.0,
+ "wall_end": 1796500125.0,
+ "frames": 7
+}

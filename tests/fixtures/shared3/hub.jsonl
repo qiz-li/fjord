@@ -1,0 +1,5 @@
+{"event": "start", "pid": 4242, "wall": 1796496400.0}
+{"event": "open", "label": "fifo__n08__pull-load__r0__c0__k3/s0/real", "peer": "192.168.2.3:54272", "t_ns": 1000, "wall": 1796499999.0}
+{"event": "request", "label": "fifo__n08__pull-load__r0__c0__k3/s0/real", "peer": "192.168.2.3:54272", "request_id": 7, "fmt": 2, "bits": 2, "refinement": false, "bytes": 30564, "late_bytes": 0, "t_first_ns": 1, "t_last_ns": 2, "t_dequeue_ns": 3, "t_decoded_ns": 4, "t_done_ns": 5, "t_reply_ns": 6, "in_system": 1, "load_average": 0.42, "threshold": 0.63, "asked": true, "controlled": true, "pull": true, "confidence": 0.41, "top1": 12, "sent": true, "wall": 1796500010.35}
+{"event": "decline", "label": "fifo__n08__pull-load__r0__c0__k3/s4/replay", "request_id": 9, "t_ns": 7000, "wall": 1796500011.0}
+{"event": "close", "label": "fifo__n08__pull-load__r0__c0__k3/s0/real", "peer": "192.168.2.3:54272", "served": 96, "bytes_in": 405000, "by_hub": false, "t_ns": 9000, "wall": 1796500126.0}
