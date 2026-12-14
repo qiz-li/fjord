@@ -23,7 +23,8 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from fjord.codec import FORMATS
-from fjord.edge import CALIB_IDS, RESULTS, stats
+from fjord.calib import CALIB_IDS, DEFAULT_CALIB
+from fjord.edge import RESULTS, stats
 from fjord.model import SPLITS
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -73,7 +74,7 @@ def describe(path: Path) -> dict:
 
 def parse_request(body: dict) -> dict:
     """Validate a start-run request; raises ValueError with a message for the page."""
-    split, calib = body.get("split"), body.get("calib", "p99.99")
+    split, calib = body.get("split"), body.get("calib", DEFAULT_CALIB)
     formats = [f for f in FORMATS if f in body.get("formats", [])]
     if split not in SPLITS:
         raise ValueError(f"Split must be one of {', '.join(SPLITS)}.")

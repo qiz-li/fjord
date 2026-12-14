@@ -285,7 +285,7 @@ function words(container, type, name, values, isOn) {
 }
 function buildForm() {
   words($('#split'), 'radio', 'split', config.splits, v => v === 'layer2');
-  words($('#calib'), 'radio', 'calib', config.calibs, v => v === 'p99.99');
+  words($('#calib'), 'radio', 'calib', config.calibs, v => v === 'mse');
   words($('#formats'), 'checkbox', 'fmt', config.formats, () => true);
   for (const label of $('#formats').children) label.style.setProperty('--c', `var(--${label.textContent})`);
   $('#link').disabled = config.local;

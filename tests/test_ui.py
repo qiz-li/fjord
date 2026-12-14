@@ -56,7 +56,7 @@ def test_parse_request_normalizes():
 
 
 @pytest.mark.parametrize("bad", [
-    {"split": "layer4"}, {"calib": "mse"}, {"formats": []}, {"formats": ["int3"]},
+    {"split": "layer4"}, {"calib": "nope"}, {"formats": []}, {"formats": ["int3"]},
     {"rate_mbit": "fast"}, {"rate_mbit": 0}, {"delay_ms": -1}, {"n": 0},
 ])
 def test_parse_request_rejects(bad):
