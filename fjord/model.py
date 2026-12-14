@@ -58,6 +58,11 @@ def load_part(split: str, part: str, out_dir: Path = ARTIFACTS) -> nn.Sequential
     return module.eval()
 
 
+def load_full(split: str = "layer2", out_dir: Path = ARTIFACTS) -> nn.Sequential:
+    """The whole model, for the edge-only and input-offload baselines."""
+    return nn.Sequential(load_part(split, "prefix", out_dir), load_part(split, "suffix", out_dir)).eval()
+
+
 if __name__ == "__main__":
     for s in SPLITS:
         save_split(s)

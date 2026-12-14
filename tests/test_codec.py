@@ -66,3 +66,26 @@ def test_payload_sizes_and_shape(fmt):
     if fmt == "fp32":
         np.testing.assert_array_equal(out, x)
     assert out.shape == x.shape and out.dtype == np.float32
+
+
+def test_refinement_first_stage_is_plain_int2_and_refines_within_the_bin():
+    rng = np.random.default_rng(0)
+    x = np.maximum(rng.laplace(0, 0.6, 10_000), 0).astype(np.float32)
+    x[:100] = 0
+    clip = 2.1
+    e = codec.encode(x, "int2", clip)
+    q1, q2 = codec.refine_quantize(x, e.scale)
+    assert np.array_equal(q1, codec.unpack(np.frombuffer(e.payload, np.uint8), x.size, 2))
+    assert q2.max() <= 3
+    r = codec.refine_reconstruct(q1, q2, e.scale)
+    assert (r[:100] == 0).all()
+    inside = x <= clip
+    plain = codec.dequantize(q1, e.scale)
+    assert np.abs(r - x)[inside].max() <= e.scale / 8 + 1e-5
+    assert np.abs(r - x)[inside].mean() < np.abs(plain - x)[inside].mean() / 2
+
+
+def test_refinement_bits_pack_to_int2_size():
+    x = np.ones(101, dtype=np.float32)
+    _, q2 = codec.refine_quantize(x, 0.7)
+    assert codec.pack(q2, 2).size == codec.packed_len(101, 2)

@@ -10,11 +10,9 @@ zero-point 0, since split activations are post-ReLU:
 All arithmetic is float32. Sub-byte codes are packed LSB-first: element i lives at
 bit (i % (8/b)) * b of byte i // (8/b); the final byte is zero-padded and the
 decoder reads exactly n elements.
-
-This module is the swappable interface: a C implementation can replace
-encode/decode later, with this one as its byte-exact test oracle.
 """
 
+import zlib
 from dataclasses import dataclass
 
 import numpy as np
@@ -22,6 +20,7 @@ import numpy as np
 FORMATS = ("fp32", "fp16", "int8", "int4", "int2")
 FMT_FP32, FMT_FP16, FMT_AFFINE_U = 0, 1, 2
 BITS = {"fp32": 32, "fp16": 16, "int8": 8, "int4": 4, "int2": 2}
+ZLIB_LEVEL = 6
 
 
 @dataclass(frozen=True)
@@ -74,6 +73,39 @@ def unpack(packed: np.ndarray, n: int, bits: int) -> np.ndarray:
         return packed[:n]
     shifts = np.arange(per, dtype=np.uint8) * np.uint8(bits)
     return ((packed[:, None] >> shifts) & np.uint8(2**bits - 1)).reshape(-1)[:n]
+
+
+def refine_quantize(x: np.ndarray, scale: float) -> tuple[np.ndarray, np.ndarray]:
+    """Split a value into its INT2 code and 2 refinement bits at the same scale.
+
+    The refinement bits subdivide the value's INT2 bin into 4. The INT2 code is exactly what the
+    plain INT2 format sends, so a first stage needs nothing extra and no bit is ever sent twice.
+    """
+    x = np.asarray(x, dtype=np.float32).ravel()
+    s = np.float32(scale)
+    q1 = np.clip(np.rint(x / s), 0, 3)
+    lo, w = _refine_bin(q1, s)
+    return q1.astype(np.uint8), np.clip(np.floor((x - lo) / w), 0, 3).astype(np.uint8)
+
+
+def _refine_bin(q1: np.ndarray, s: np.floating) -> tuple[np.ndarray, np.ndarray]:
+    """Lower edge and sub-bin width. The bottom bin starts at 0, since activations are non-negative."""
+    lo = np.where(q1 == 0, np.float32(0), q1 * s - s / 2).astype(np.float32)
+    return lo, (np.where(q1 == 0, s / 2, s) / 4).astype(np.float32)
+
+
+def refine_reconstruct(q1: np.ndarray, q2: np.ndarray, scale: float) -> np.ndarray:
+    """Sub-bin midpoints, except the lowest sub-bin stays exactly 0: about half of all activations are."""
+    lo, w = _refine_bin(q1.astype(np.float32), np.float32(scale))
+    return np.where((q1 == 0) & (q2 == 0), np.float32(0), lo + (q2.astype(np.float32) + 0.5) * w).astype(np.float32)
+
+
+def compress(payload: bytes, level: int | None = None) -> bytes:
+    return zlib.compress(payload, ZLIB_LEVEL if level is None else level)
+
+
+def decompress(payload: bytes) -> bytes:
+    return zlib.decompress(payload)
 
 
 def encode(x: np.ndarray, fmt: str, clip: float | None = None) -> Encoded:
