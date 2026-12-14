@@ -12,6 +12,8 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest>=9"]
+# Not in the default sync: the edge node only needs to run experiments, not plot them.
+analysis = ["matplotlib>=3.10", "pyarrow>=20"]
 
 [build-system]
 requires = ["hatchling"]

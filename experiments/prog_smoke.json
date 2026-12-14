@@ -1,0 +1,8 @@
+{
+  "samples": "imagenet-sub", "reps": 1, "seed": 0, "warmup": 3, "delta_pp": 1.5, "deadline_ms": 400, "cool_below_c": 60,
+  "traces": ["step_50_5_50"],
+  "configs": [
+    {"id": "prog-t0.6", "formats": ["prog"], "tau": 0.6},
+    {"id": "P3-deadline", "policy": "deadline"}
+  ]
+}

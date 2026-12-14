@@ -1,0 +1,99 @@
+{
+ "samples": "imagenet-sub",
+ "seed": 7,
+ "warmup": 3,
+ "delta_pp": 1.5,
+ "cool_below_c": 72,
+ "groups": [
+  {
+   "traces": [
+    "gate_const_2"
+   ],
+   "reps": 1,
+   "configs": [
+    {
+     "id": "static-int4",
+     "formats": [
+      "int4"
+     ]
+    },
+    {
+     "id": "static-int2",
+     "formats": [
+      "int2"
+     ]
+    },
+    {
+     "id": "prog-t0.6",
+     "formats": [
+      "prog"
+     ],
+     "tau": 0.6
+    },
+    {
+     "id": "base-jpeg90",
+     "formats": [
+      "jpeg90"
+     ]
+    },
+    {
+     "id": "base-jpeg75",
+     "formats": [
+      "jpeg75"
+     ]
+    },
+    {
+     "id": "base-local",
+     "formats": [
+      "local"
+     ]
+    }
+   ]
+  },
+  {
+   "traces": [
+    "gate_square"
+   ],
+   "reps": 1,
+   "configs": [
+    {
+     "id": "static-int4",
+     "formats": [
+      "int4"
+     ]
+    },
+    {
+     "id": "static-int2",
+     "formats": [
+      "int2"
+     ]
+    },
+    {
+     "id": "prog-t0.6",
+     "formats": [
+      "prog"
+     ],
+     "tau": 0.6
+    },
+    {
+     "id": "P3-d500",
+     "policy": "deadline",
+     "deadline_ms": 500
+    },
+    {
+     "id": "prog-t0.6-d500",
+     "formats": [
+      "prog"
+     ],
+     "tau": 0.6,
+     "prog_deadline_ms": 500
+    },
+    {
+     "id": "oracle-d500",
+     "policy": "oracle",
+     "deadline_ms": 500
+    }
+   ]
+  }
+ ]
+}

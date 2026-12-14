@@ -1,0 +1,29 @@
+{
+ "seed": 11,
+ "blocks": 2,
+ "rate_mbit": 5,
+ "delay_ms": 10,
+ "iface": "eth0",
+ "store": "data/payloads-local",
+ "samples": "imagenet-sub",
+ "zlib_level": 1,
+ "tau": 0.63,
+ "cool_below_c": 72,
+ "lead_s": 6,
+ "netns": null,
+ "shape": false,
+ "groups": [
+  {
+   "policies": [
+    "int4",
+    "pull-load",
+    "jpeg90"
+   ],
+   "ns": [
+    1,
+    4
+   ],
+   "reps": 1
+  }
+ ]
+}

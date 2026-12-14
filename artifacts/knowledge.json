@@ -1,0 +1,38 @@
+{
+  "split": "layer2",
+  "calib": "mse",
+  "options": [
+    {
+      "name": "fp32",
+      "payload_bytes": 401408,
+      "top1": 0.7055990367248646,
+      "fixed_ms": 331.36426550000004
+    },
+    {
+      "name": "fp16",
+      "payload_bytes": 200704,
+      "top1": 0.7055990367248646,
+      "fixed_ms": 331.9836035
+    },
+    {
+      "name": "int8",
+      "payload_bytes": 100352,
+      "top1": 0.7051475015051174,
+      "fixed_ms": 332.69071900000006
+    },
+    {
+      "name": "int4",
+      "payload_bytes": 50176,
+      "top1": 0.7049969897652016,
+      "fixed_ms": 334.59172400000006
+    },
+    {
+      "name": "int2",
+      "payload_bytes": 25088,
+      "top1": 0.6957405177603853,
+      "fixed_ms": 334.5421145000001
+    }
+  ],
+  "local_ms": 578.1095835,
+  "default_rtt_ms": 10.0
+}

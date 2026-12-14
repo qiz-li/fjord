@@ -1,0 +1,14 @@
+{
+  "samples": "imagenet-sub", "reps": 2, "seed": 3, "warmup": 5, "delta_pp": 1.5, "deadline_ms": 400, "cool_below_c": 58,
+  "traces": ["const_2", "const_5", "const_10", "window_3_8_10s", "square_4_20_10s", "real_hsdpa_bus"],
+  "configs": [
+    {"id": "static-int4", "formats": ["int4"]},
+    {"id": "static-int2", "formats": ["int2"]},
+    {"id": "prog-t0.6", "formats": ["prog"], "tau": 0.6},
+    {"id": "prog-t0.6-dl", "formats": ["prog"], "tau": 0.6, "prog_deadline_ms": 400},
+    {"id": "P3-deadline", "policy": "deadline"},
+    {"id": "oracle", "policy": "oracle"},
+    {"id": "base-jpeg90", "formats": ["jpeg90"]},
+    {"id": "base-local", "formats": ["local"]}
+  ]
+}

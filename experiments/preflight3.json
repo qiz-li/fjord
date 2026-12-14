@@ -1,0 +1,8 @@
+{
+  "samples": "imagenet-sub", "reps": 1, "seed": 6, "warmup": 3, "delta_pp": 1.5, "deadline_ms": 400, "cool_below_c": 58,
+  "traces": ["real_hsdpa_bus"],
+  "configs": [
+    {"id": "P3-deadline", "policy": "deadline"},
+    {"id": "prog-t0.6-dl", "formats": ["prog"], "tau": 0.6, "prog_deadline_ms": 400}
+  ]
+}

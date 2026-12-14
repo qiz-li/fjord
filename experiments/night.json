@@ -1,0 +1,171 @@
+{
+ "samples": "imagenet-sub",
+ "seed": 20261105,
+ "warmup": 5,
+ "delta_pp": 1.5,
+ "cool_below_c": 72,
+ "groups": [
+  {
+   "traces": [
+    "const_1",
+    "const_2",
+    "const_3",
+    "const_5",
+    "const_10",
+    "const_50"
+   ],
+   "reps": 2,
+   "configs": [
+    {
+     "id": "static-int4",
+     "formats": [
+      "int4"
+     ]
+    },
+    {
+     "id": "static-int2",
+     "formats": [
+      "int2"
+     ]
+    },
+    {
+     "id": "prog-t0.4",
+     "formats": [
+      "prog"
+     ],
+     "tau": 0.4
+    },
+    {
+     "id": "prog-t0.6",
+     "formats": [
+      "prog"
+     ],
+     "tau": 0.6
+    },
+    {
+     "id": "prog-t0.8",
+     "formats": [
+      "prog"
+     ],
+     "tau": 0.8
+    },
+    {
+     "id": "base-jpeg75",
+     "formats": [
+      "jpeg75"
+     ]
+    },
+    {
+     "id": "base-jpeg90",
+     "formats": [
+      "jpeg90"
+     ]
+    }
+   ]
+  },
+  {
+   "traces": [
+    "const_10"
+   ],
+   "reps": 2,
+   "configs": [
+    {
+     "id": "base-local",
+     "formats": [
+      "local"
+     ]
+    }
+   ]
+  },
+  {
+   "traces": [
+    "square_1_4_20s",
+    "window_3_8_10s",
+    "real_hsdpa_bus",
+    "real_hsdpa_bus_low"
+   ],
+   "reps": 2,
+   "configs": [
+    {
+     "id": "static-int4",
+     "formats": [
+      "int4"
+     ]
+    },
+    {
+     "id": "static-int2",
+     "formats": [
+      "int2"
+     ]
+    },
+    {
+     "id": "base-jpeg90",
+     "formats": [
+      "jpeg90"
+     ]
+    },
+    {
+     "id": "prog-t0.6",
+     "formats": [
+      "prog"
+     ],
+     "tau": 0.6
+    },
+    {
+     "id": "P3-d400",
+     "policy": "deadline",
+     "deadline_ms": 400
+    },
+    {
+     "id": "prog-t0.6-d400",
+     "formats": [
+      "prog"
+     ],
+     "tau": 0.6,
+     "prog_deadline_ms": 400
+    },
+    {
+     "id": "oracle-d400",
+     "policy": "oracle",
+     "deadline_ms": 400
+    },
+    {
+     "id": "P3-d500",
+     "policy": "deadline",
+     "deadline_ms": 500
+    },
+    {
+     "id": "prog-t0.6-d500",
+     "formats": [
+      "prog"
+     ],
+     "tau": 0.6,
+     "prog_deadline_ms": 500
+    },
+    {
+     "id": "oracle-d500",
+     "policy": "oracle",
+     "deadline_ms": 500
+    },
+    {
+     "id": "P3-d700",
+     "policy": "deadline",
+     "deadline_ms": 700
+    },
+    {
+     "id": "prog-t0.6-d700",
+     "formats": [
+      "prog"
+     ],
+     "tau": 0.6,
+     "prog_deadline_ms": 700
+    },
+    {
+     "id": "oracle-d700",
+     "policy": "oracle",
+     "deadline_ms": 700
+    }
+   ]
+  }
+ ]
+}

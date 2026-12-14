@@ -1,0 +1,10 @@
+{
+  "samples": "dev", "reps": 1, "seed": 0, "warmup": 5, "delta_pp": 3.0, "deadline_ms": 400, "cool_below_c": 58,
+  "traces": ["step_50_5_50"],
+  "configs": [
+    {"id": "static-int4", "formats": ["int4"]},
+    {"id": "static-int2", "formats": ["int2"]},
+    {"id": "P3-deadline", "policy": "deadline"},
+    {"id": "oracle", "policy": "oracle"}
+  ]
+}

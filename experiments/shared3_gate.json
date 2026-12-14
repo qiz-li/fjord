@@ -1,0 +1,69 @@
+{
+ "seed": 7,
+ "blocks": 4,
+ "rate_mbit": 5,
+ "delay_ms": 10,
+ "iface": "eth0",
+ "store": "data/payloads",
+ "samples": "imagenet-sub",
+ "zlib_level": 1,
+ "tau": 0.63,
+ "cool_below_c": 72,
+ "lead_s": 25,
+ "port": 5555,
+ "replay_sched": [
+  "chrt",
+  "-f",
+  "1"
+ ],
+ "buffer_pkts": 170,
+ "hub_ports": [
+  5555,
+  5557
+ ],
+ "sport_base": 51200,
+ "timeout_s": 10,
+ "hub_addr": "192.168.2.1",
+ "router": {
+  "name": "fjord",
+  "addr": "192.168.2.2",
+  "replay_ns": "replay",
+  "replay_addr": "192.168.2.12"
+ },
+ "leaves": [
+  {
+   "name": "fjord2",
+   "addr": "192.168.2.3"
+  },
+  {
+   "name": "fjord3",
+   "addr": "192.168.2.4"
+  }
+ ],
+ "remote_python": ".venv/bin/python",
+ "remote_root": "fjord",
+ "adaptive_theta_ms": 420,
+ "replay_offsets": {},
+ "n1_device": {
+  "0": "fjord2",
+  "1": "fjord3",
+  "2": "fjord2"
+ },
+ "groups": [
+  {
+   "disciplines": [
+    "fifo",
+    "fair"
+   ],
+   "policies": [
+    "int4",
+    "pull-load",
+    "int2-mse"
+   ],
+   "ns": [
+    4,
+    8
+   ]
+  }
+ ]
+}

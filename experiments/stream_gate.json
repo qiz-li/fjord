@@ -1,0 +1,90 @@
+{
+ "samples": "imagenet-sub",
+ "seed": 7,
+ "warmup": 3,
+ "delta_pp": 1.5,
+ "cool_below_c": 72,
+ "zlib_level": 1,
+ "groups": [
+  {
+   "traces": [
+    "gate_const_2"
+   ],
+   "reps": 1,
+   "configs": [
+    {
+     "id": "static-int4z",
+     "formats": [
+      "int4z"
+     ]
+    },
+    {
+     "id": "static-int2z",
+     "formats": [
+      "int2z"
+     ]
+    },
+    {
+     "id": "pull-t0.63",
+     "formats": [
+      "progz"
+     ],
+     "tau": 0.63
+    },
+    {
+     "id": "stream-t0.63",
+     "formats": [
+      "stream"
+     ],
+     "tau": 0.63
+    },
+    {
+     "id": "base-jpeg90",
+     "formats": [
+      "jpeg90"
+     ]
+    },
+    {
+     "id": "base-local",
+     "formats": [
+      "local"
+     ]
+    }
+   ]
+  },
+  {
+   "traces": [
+    "gate_square"
+   ],
+   "reps": 1,
+   "configs": [
+    {
+     "id": "static-int4z",
+     "formats": [
+      "int4z"
+     ]
+    },
+    {
+     "id": "static-int2z",
+     "formats": [
+      "int2z"
+     ]
+    },
+    {
+     "id": "pull-t0.63",
+     "formats": [
+      "progz"
+     ],
+     "tau": 0.63
+    },
+    {
+     "id": "stream-t0.63",
+     "formats": [
+      "stream"
+     ],
+     "tau": 0.63
+    }
+   ]
+  }
+ ]
+}

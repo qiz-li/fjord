@@ -1,0 +1,19 @@
+{
+ "samples": "imagenet-sub",
+ "seed": 20261108,
+ "warmup": 5,
+ "delta_pp": 1.5,
+ "cool_below_c": 72,
+ "zlib_level": 1,
+ "calib": "p99.9",
+ "groups": [
+  {
+   "traces": ["const_1", "const_2", "const_3", "const_5", "const_10"],
+   "reps": 2,
+   "configs": [
+    {"id": "static-int2z-p999", "formats": ["int2z"]},
+    {"id": "pull-t0.63", "formats": ["progz"], "tau": 0.63}
+   ]
+  }
+ ]
+}

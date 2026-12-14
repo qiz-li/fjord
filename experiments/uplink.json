@@ -1,0 +1,100 @@
+{
+ "seed": 20261110,
+ "blocks": 16,
+ "rate_mbit": 5,
+ "delay_ms": 10,
+ "iface": "eth0",
+ "store": "data/payloads",
+ "samples": "imagenet-sub",
+ "zlib_level": 1,
+ "tau": 0.63,
+ "cool_below_c": 72,
+ "lead_s": 25,
+ "netns": {
+  "real": "edge",
+  "replay": "replay"
+ },
+ "groups": [
+  {
+   "policies": [
+    "int2-mse",
+    "int2-p999",
+    "int4",
+    "pull",
+    "pull-load"
+   ],
+   "ns": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    20,
+    24,
+    28,
+    32
+   ],
+   "reps": 3
+  },
+  {
+   "policies": [
+    "jpeg90"
+   ],
+   "ns": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    20,
+    24,
+    28,
+    32
+   ],
+   "reps": 2
+  },
+  {
+   "policies": [
+    "jpeg75"
+   ],
+   "ns": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    20,
+    24,
+    28,
+    32
+   ],
+   "reps": 1
+  },
+  {
+   "policies": [
+    "int2-mse",
+    "int2-p999",
+    "int4",
+    "pull",
+    "pull-load",
+    "jpeg90",
+    "jpeg75"
+   ],
+   "ns": [
+    1
+   ],
+   "reps": 1
+  }
+ ],
+ "replay_sched": [
+  "chrt",
+  "-f",
+  "1"
+ ]
+}

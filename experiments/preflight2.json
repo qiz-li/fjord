@@ -1,0 +1,8 @@
+{
+  "samples": "imagenet-sub", "reps": 1, "seed": 5, "warmup": 3, "delta_pp": 1.5, "deadline_ms": 400, "cool_below_c": 58,
+  "traces": ["preflight_50_5_2"],
+  "configs": [
+    {"id": "P2-cost", "policy": "cost", "delta_pp": 1.0},
+    {"id": "static-int4", "formats": ["int4"]}
+  ]
+}

@@ -6,6 +6,13 @@ artifacts/*
 data/*
 results/*
 !artifacts/.gitkeep
+!artifacts/calib.json
+!artifacts/calib-imagenet.json
+!artifacts/knowledge.json
 !data/.gitkeep
 !results/.gitkeep
 .DS_Store
+traces/real_*
+traces/heldout_real_*
+
+dist/

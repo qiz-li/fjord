@@ -1,0 +1,20 @@
+{
+  "samples": "test", "reps": 3, "seed": 2, "warmup": 20, "delta_pp": 3.0, "deadline_ms": 400, "cool_below_c": 55,
+  "traces": ["const_2", "const_10", "const_50", "heldout_step_20_3_20", "heldout_square_3_15_20s",
+             "heldout_real_hsdpa_tram", "heldout_real_ghent_bus"],
+  "configs": [
+    {"id": "static-fp32", "formats": ["fp32"]},
+    {"id": "static-fp16", "formats": ["fp16"]},
+    {"id": "static-int8", "formats": ["int8"]},
+    {"id": "static-int4", "formats": ["int4"]},
+    {"id": "static-int2", "formats": ["int2"]},
+    {"id": "base-local", "formats": ["local"]},
+    {"id": "base-jpeg75", "formats": ["jpeg75"]},
+    {"id": "base-jpeg90", "formats": ["jpeg90"]},
+    {"id": "P1-threshold", "policy": "threshold"},
+    {"id": "P2-cost", "policy": "cost", "delta_pp": 1.0},
+    {"id": "P3-deadline", "policy": "deadline"},
+    {"id": "P4-robust", "policy": "robust"},
+    {"id": "oracle", "policy": "oracle"}
+  ]
+}

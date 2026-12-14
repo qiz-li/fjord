@@ -1,0 +1,39 @@
+{
+ "seed": 4,
+ "blocks": 8,
+ "rate_mbit": 5,
+ "delay_ms": 10,
+ "iface": "eth0",
+ "store": "data/payloads",
+ "samples": "imagenet-sub",
+ "zlib_level": 1,
+ "tau": 0.63,
+ "cool_below_c": 72,
+ "lead_s": 25,
+ "netns": {
+  "real": "edge",
+  "replay": "replay"
+ },
+ "groups": [
+  {
+   "policies": [
+    "int2-mse",
+    "int2-p999",
+    "int4",
+    "pull",
+    "pull-load",
+    "jpeg90",
+    "jpeg75"
+   ],
+   "ns": [
+    1
+   ],
+   "reps": 1
+  }
+ ],
+ "replay_sched": [
+  "chrt",
+  "-f",
+  "1"
+ ]
+}
