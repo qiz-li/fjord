@@ -1,0 +1,708 @@
+{
+ "outer": 200,
+ "n_boot": 1000,
+ "seed": 0,
+ "seconds": 3072.2700929641724,
+ "prediction": "results/shared3-prediction.json",
+ "noise": "shared3_rehearsal",
+ "info": {
+  "h1": {
+   "fifo": {
+    "c4": 8.955177803199987,
+    "target": 11.955177803199987,
+    "c_load": 11.955177803199962,
+    "stretch": 2.1087883223129364,
+    "worst_gain_pp": -3.024872231381026,
+    "mean_gain_pp": -0.5838482257134903,
+    "controller_pp": 1.0000000000000009
+   },
+   "fair": {
+    "c4": 7.48539860129338,
+    "target": 10.48539860129338,
+    "c_load": 10.485398601293335,
+    "stretch": 1.8954836588928177,
+    "worst_gain_pp": -4.183338784374879,
+    "mean_gain_pp": -0.9444045363734848,
+    "controller_pp": 1.0000000000000009
+   }
+  },
+  "h2a": {
+   "fifo": {
+    "shift_pp": 1.1053582179409984,
+    "c4": 8.955177803199987,
+    "c_load": 0.0,
+    "worst_gain_pp": -1.0000000000000009,
+    "mean_gain_pp": -0.41432178318952667,
+    "controller_pp": 1.0000000000000009
+   },
+   "fair": {
+    "shift_pp": 0.8773667845794688,
+    "c4": 7.48539860129338,
+    "c_load": 0.0,
+    "worst_gain_pp": -1.0000000000000009,
+    "mean_gain_pp": -0.32696365030704694,
+    "controller_pp": 1.0000000000000009
+   }
+  },
+  "h2b": {
+   "fifo": {
+    "shift_pp": 0.6910364347514727,
+    "c4": 8.955177803199987,
+    "c_load": 0.0,
+    "worst_gain_pp": -0.5856782168104702,
+    "mean_gain_pp": 4.0371746350005696e-15,
+    "controller_pp": 1.0000000000000009
+   },
+   "fair": {
+    "shift_pp": 0.5504031342724228,
+    "c4": 7.48539860129338,
+    "c_load": 10.3996502586323,
+    "worst_gain_pp": -0.673036349692957,
+    "mean_gain_pp": -3.0278809762504266e-15,
+    "controller_pp": 1.0000000000000009
+   }
+  },
+  "power": {
+   "fifo": {
+    "c4": 8.955177803199987,
+    "c_load": 25.216217152942644,
+    "worst_gain_pp": 0.10535821794099842,
+    "mean_gain_pp": 0.6910364347514727,
+    "controller_pp": 26.180786845486775
+   },
+   "fair": {
+    "c4": 7.48539860129338,
+    "c_load": 19.794112588721767,
+    "worst_gain_pp": -0.12263321542053118,
+    "mean_gain_pp": 0.5504031342724228,
+    "controller_pp": 30.453437412785455
+   }
+  }
+ },
+ "rates": {
+  "h1": {
+   "fair": {
+    "capacity": {
+     "pass_": 0.04,
+     "n": 200,
+     "statuses": {
+      "clear": 8,
+      "fail": 88,
+      "inconclusive": 104
+     }
+    },
+    "floor": {
+     "pass_": 0.0,
+     "n": 200,
+     "statuses": {
+      "fail": 200
+     }
+    },
+    "mean_gain": {
+     "pass_": 0.0,
+     "n": 200,
+     "statuses": {
+      "fail": 200
+     }
+    },
+    "controller": {
+     "pass_": 0.035,
+     "n": 200,
+     "statuses": {
+      "fail": 193,
+      "pass": 7
+     }
+    },
+    "supported": {
+     "pass_": 0.0,
+     "n": 200,
+     "statuses": {}
+    }
+   },
+   "fifo": {
+    "capacity": {
+     "pass_": 0.035,
+     "n": 200,
+     "statuses": {
+      "clear": 7,
+      "fail": 92,
+      "inconclusive": 101
+     }
+    },
+    "floor": {
+     "pass_": 0.0,
+     "n": 200,
+     "statuses": {
+      "fail": 200
+     }
+    },
+    "mean_gain": {
+     "pass_": 0.0,
+     "n": 200,
+     "statuses": {
+      "fail": 200
+     }
+    },
+    "controller": {
+     "pass_": 0.03,
+     "n": 200,
+     "statuses": {
+      "fail": 194,
+      "pass": 6
+     }
+    },
+    "supported": {
+     "pass_": 0.0,
+     "n": 200,
+     "statuses": {}
+    }
+   }
+  },
+  "h2a": {
+   "fair": {
+    "capacity": {
+     "pass_": 0.0,
+     "n": 200,
+     "statuses": {
+      "fail": 198,
+      "inconclusive": 2
+     }
+    },
+    "floor": {
+     "pass_": 0.0,
+     "n": 200,
+     "statuses": {
+      "fail": 200
+     }
+    },
+    "mean_gain": {
+     "pass_": 0.0,
+     "n": 200,
+     "statuses": {
+      "fail": 200
+     }
+    },
+    "controller": {
+     "pass_": 0.045,
+     "n": 200,
+     "statuses": {
+      "fail": 191,
+      "pass": 9
+     }
+    },
+    "supported": {
+     "pass_": 0.0,
+     "n": 200,
+     "statuses": {}
+    }
+   },
+   "fifo": {
+    "capacity": {
+     "pass_": 0.0,
+     "n": 200,
+     "statuses": {
+      "fail": 200
+     }
+    },
+    "floor": {
+     "pass_": 0.0,
+     "n": 200,
+     "statuses": {
+      "fail": 200
+     }
+    },
+    "mean_gain": {
+     "pass_": 0.0,
+     "n": 200,
+     "statuses": {
+      "fail": 200
+     }
+    },
+    "controller": {
+     "pass_": 0.025,
+     "n": 200,
+     "statuses": {
+      "fail": 195,
+      "pass": 5
+     }
+    },
+    "supported": {
+     "pass_": 0.0,
+     "n": 200,
+     "statuses": {}
+    }
+   }
+  },
+  "h2b": {
+   "fair": {
+    "capacity": {
+     "pass_": 0.045,
+     "n": 200,
+     "statuses": {
+      "clear": 9,
+      "fail": 101,
+      "inconclusive": 90
+     }
+    },
+    "floor": {
+     "pass_": 0.085,
+     "n": 200,
+     "statuses": {
+      "fail": 183,
+      "pass": 17
+     }
+    },
+    "mean_gain": {
+     "pass_": 0.015,
+     "n": 200,
+     "statuses": {
+      "fail": 197,
+      "pass": 3
+     }
+    },
+    "controller": {
+     "pass_": 0.035,
+     "n": 200,
+     "statuses": {
+      "fail": 193,
+      "pass": 7
+     }
+    },
+    "supported": {
+     "pass_": 0.0,
+     "n": 200,
+     "statuses": {}
+    }
+   },
+   "fifo": {
+    "capacity": {
+     "pass_": 0.005,
+     "n": 200,
+     "statuses": {
+      "clear": 1,
+      "fail": 165,
+      "inconclusive": 34
+     }
+    },
+    "floor": {
+     "pass_": 0.14,
+     "n": 200,
+     "statuses": {
+      "fail": 172,
+      "pass": 28
+     }
+    },
+    "mean_gain": {
+     "pass_": 0.02,
+     "n": 200,
+     "statuses": {
+      "fail": 196,
+      "pass": 4
+     }
+    },
+    "controller": {
+     "pass_": 0.02,
+     "n": 200,
+     "statuses": {
+      "fail": 196,
+      "pass": 4
+     }
+    },
+    "supported": {
+     "pass_": 0.0,
+     "n": 200,
+     "statuses": {}
+    }
+   }
+  },
+  "power": {
+   "fair": {
+    "capacity": {
+     "pass_": 1.0,
+     "n": 200,
+     "statuses": {
+      "clear": 200
+     }
+    },
+    "floor": {
+     "pass_": 0.84,
+     "n": 200,
+     "statuses": {
+      "fail": 32,
+      "pass": 168
+     }
+    },
+    "mean_gain": {
+     "pass_": 0.995,
+     "n": 200,
+     "statuses": {
+      "fail": 1,
+      "pass": 199
+     }
+    },
+    "controller": {
+     "pass_": 1.0,
+     "n": 200,
+     "statuses": {
+      "pass": 200
+     }
+    },
+    "supported": {
+     "pass_": 0.835,
+     "n": 200,
+     "statuses": {}
+    }
+   },
+   "fifo": {
+    "capacity": {
+     "pass_": 1.0,
+     "n": 200,
+     "statuses": {
+      "clear": 200
+     }
+    },
+    "floor": {
+     "pass_": 1.0,
+     "n": 200,
+     "statuses": {
+      "pass": 200
+     }
+    },
+    "mean_gain": {
+     "pass_": 1.0,
+     "n": 200,
+     "statuses": {
+      "pass": 200
+     }
+    },
+    "controller": {
+     "pass_": 1.0,
+     "n": 200,
+     "statuses": {
+      "pass": 200
+     }
+    },
+    "supported": {
+     "pass_": 1.0,
+     "n": 200,
+     "statuses": {}
+    }
+   }
+  }
+ },
+ "matched": true,
+ "fallbacks": [
+  "fifo int2-mse N=4: int2-mse N=8",
+  "fifo int2-mse N=6: int2-mse N=8",
+  "fifo int2-mse N=10: int2-mse N=8",
+  "fifo int2-mse N=12: int2-mse N=16",
+  "fifo int2-mse N=14: int2-mse N=16",
+  "fifo int2-mse N=20: int2-mse N=16",
+  "fifo int2-mse N=24: int2-mse N=32",
+  "fifo int2-mse N=28: int2-mse N=32",
+  "fifo int2-p999 N=4: int2-p999 N=32",
+  "fifo int2-p999 N=6: int2-p999 N=32",
+  "fifo int2-p999 N=8: int2-p999 N=32",
+  "fifo int2-p999 N=10: int2-p999 N=32",
+  "fifo int2-p999 N=12: int2-p999 N=32",
+  "fifo int2-p999 N=14: int2-p999 N=32",
+  "fifo int2-p999 N=16: int2-p999 N=32",
+  "fifo int2-p999 N=20: int2-p999 N=32",
+  "fifo int2-p999 N=24: int2-p999 N=32",
+  "fifo int2-p999 N=28: int2-p999 N=32",
+  "fifo int4 N=4: int4 N=8",
+  "fifo int4 N=6: int4 N=8",
+  "fifo int4 N=10: int4 N=8",
+  "fifo int4 N=12: int4 N=16",
+  "fifo int4 N=14: int4 N=16",
+  "fifo int4 N=20: int4 N=16",
+  "fifo int4 N=24: int4 N=32",
+  "fifo int4 N=28: int4 N=32",
+  "fifo pull N=4: pull N=32",
+  "fifo pull N=6: pull N=32",
+  "fifo pull N=8: pull N=32",
+  "fifo pull N=10: pull N=32",
+  "fifo pull N=12: pull N=32",
+  "fifo pull N=14: pull N=32",
+  "fifo pull N=16: pull N=32",
+  "fifo pull N=20: pull N=32",
+  "fifo pull N=24: pull N=32",
+  "fifo pull N=28: pull N=32",
+  "fifo pull-load N=4: pull-load N=8",
+  "fifo pull-load N=6: pull-load N=8",
+  "fifo pull-load N=10: pull-load N=8",
+  "fifo pull-load N=12: pull-load N=16",
+  "fifo pull-load N=14: pull-load N=16",
+  "fifo pull-load N=20: pull-load N=16",
+  "fifo pull-load N=24: pull-load N=32",
+  "fifo pull-load N=28: pull-load N=32",
+  "fifo int4 N=5: int4 N=8",
+  "fifo int4 N=7: int4 N=8",
+  "fair int2-mse N=4: int2-mse N=8",
+  "fair int2-mse N=6: int2-mse N=8",
+  "fair int2-mse N=10: int2-mse N=8",
+  "fair int2-mse N=12: int2-mse N=16",
+  "fair int2-mse N=14: int2-mse N=16",
+  "fair int2-mse N=20: int2-mse N=16",
+  "fair int2-mse N=24: int2-mse N=32",
+  "fair int2-mse N=28: int2-mse N=32",
+  "fair int2-p999 N=4: int2-p999 N=32",
+  "fair int2-p999 N=6: int2-p999 N=32",
+  "fair int2-p999 N=8: int2-p999 N=32",
+  "fair int2-p999 N=10: int2-p999 N=32",
+  "fair int2-p999 N=12: int2-p999 N=32",
+  "fair int2-p999 N=14: int2-p999 N=32",
+  "fair int2-p999 N=16: int2-p999 N=32",
+  "fair int2-p999 N=20: int2-p999 N=32",
+  "fair int2-p999 N=24: int2-p999 N=32",
+  "fair int2-p999 N=28: int2-p999 N=32",
+  "fair int4 N=4: int4 N=8",
+  "fair int4 N=6: int4 N=8",
+  "fair int4 N=10: int4 N=8",
+  "fair int4 N=12: int4 N=16",
+  "fair int4 N=14: int4 N=16",
+  "fair int4 N=20: int4 N=16",
+  "fair int4 N=24: int4 N=32",
+  "fair int4 N=28: int4 N=32",
+  "fair pull N=4: pull N=32",
+  "fair pull N=6: pull N=32",
+  "fair pull N=8: pull N=32",
+  "fair pull N=10: pull N=32",
+  "fair pull N=12: pull N=32",
+  "fair pull N=14: pull N=32",
+  "fair pull N=16: pull N=32",
+  "fair pull N=20: pull N=32",
+  "fair pull N=24: pull N=32",
+  "fair pull N=28: pull N=32",
+  "fair pull-load N=4: pull-load N=8",
+  "fair pull-load N=6: pull-load N=8",
+  "fair pull-load N=10: pull-load N=8",
+  "fair pull-load N=12: pull-load N=16",
+  "fair pull-load N=14: pull-load N=16",
+  "fair pull-load N=20: pull-load N=16",
+  "fair pull-load N=24: pull-load N=32",
+  "fair pull-load N=28: pull-load N=32",
+  "fair int4 N=5: int4 N=8",
+  "fair int4 N=7: int4 N=8"
+ ],
+ "quantiles": {
+  "controller_lo": [
+   2.5,
+   1.0,
+   0.5
+  ],
+  "floor_lo": 2.5
+ },
+ "controller_by_q": {
+  "h1": {
+   "fair": {
+    "2.5": {
+     "pass_": 0.035,
+     "n": 200,
+     "statuses": {
+      "fail": 193,
+      "pass": 7
+     }
+    },
+    "1": {
+     "pass_": 0.03,
+     "n": 200,
+     "statuses": {
+      "fail": 194,
+      "pass": 6
+     }
+    },
+    "0.5": {
+     "pass_": 0.01,
+     "n": 200,
+     "statuses": {
+      "fail": 198,
+      "pass": 2
+     }
+    }
+   },
+   "fifo": {
+    "2.5": {
+     "pass_": 0.03,
+     "n": 200,
+     "statuses": {
+      "fail": 194,
+      "pass": 6
+     }
+    },
+    "1": {
+     "pass_": 0.005,
+     "n": 200,
+     "statuses": {
+      "fail": 199,
+      "pass": 1
+     }
+    },
+    "0.5": {
+     "pass_": 0.005,
+     "n": 200,
+     "statuses": {
+      "fail": 199,
+      "pass": 1
+     }
+    }
+   }
+  },
+  "h2a": {
+   "fair": {
+    "2.5": {
+     "pass_": 0.045,
+     "n": 200,
+     "statuses": {
+      "fail": 191,
+      "pass": 9
+     }
+    },
+    "1": {
+     "pass_": 0.01,
+     "n": 200,
+     "statuses": {
+      "fail": 198,
+      "pass": 2
+     }
+    },
+    "0.5": {
+     "pass_": 0.005,
+     "n": 200,
+     "statuses": {
+      "fail": 199,
+      "pass": 1
+     }
+    }
+   },
+   "fifo": {
+    "2.5": {
+     "pass_": 0.025,
+     "n": 200,
+     "statuses": {
+      "fail": 195,
+      "pass": 5
+     }
+    },
+    "1": {
+     "pass_": 0.02,
+     "n": 200,
+     "statuses": {
+      "fail": 196,
+      "pass": 4
+     }
+    },
+    "0.5": {
+     "pass_": 0.01,
+     "n": 200,
+     "statuses": {
+      "fail": 198,
+      "pass": 2
+     }
+    }
+   }
+  },
+  "h2b": {
+   "fair": {
+    "2.5": {
+     "pass_": 0.035,
+     "n": 200,
+     "statuses": {
+      "fail": 193,
+      "pass": 7
+     }
+    },
+    "1": {
+     "pass_": 0.02,
+     "n": 200,
+     "statuses": {
+      "fail": 196,
+      "pass": 4
+     }
+    },
+    "0.5": {
+     "pass_": 0.005,
+     "n": 200,
+     "statuses": {
+      "fail": 199,
+      "pass": 1
+     }
+    }
+   },
+   "fifo": {
+    "2.5": {
+     "pass_": 0.02,
+     "n": 200,
+     "statuses": {
+      "fail": 196,
+      "pass": 4
+     }
+    },
+    "1": {
+     "pass_": 0.005,
+     "n": 200,
+     "statuses": {
+      "fail": 199,
+      "pass": 1
+     }
+    },
+    "0.5": {
+     "pass_": 0.005,
+     "n": 200,
+     "statuses": {
+      "fail": 199,
+      "pass": 1
+     }
+    }
+   }
+  },
+  "power": {
+   "fair": {
+    "2.5": {
+     "pass_": 1.0,
+     "n": 200,
+     "statuses": {
+      "pass": 200
+     }
+    },
+    "1": {
+     "pass_": 1.0,
+     "n": 200,
+     "statuses": {
+      "pass": 200
+     }
+    },
+    "0.5": {
+     "pass_": 1.0,
+     "n": 200,
+     "statuses": {
+      "pass": 200
+     }
+    }
+   },
+   "fifo": {
+    "2.5": {
+     "pass_": 1.0,
+     "n": 200,
+     "statuses": {
+      "pass": 200
+     }
+    },
+    "1": {
+     "pass_": 1.0,
+     "n": 200,
+     "statuses": {
+      "pass": 200
+     }
+    },
+    "0.5": {
+     "pass_": 1.0,
+     "n": 200,
+     "statuses": {
+      "pass": 200
+     }
+    }
+   }
+  }
+ }
+}
